@@ -1,0 +1,21 @@
+* @lucasteixeira
+
+# GitHub governance and automation
+/.github/ @lucasteixeira
+/.github/workflows/ @lucasteixeira
+
+# Project governance documents
+/README.md @lucasteixeira
+/CONTRIBUTING.md @lucasteixeira
+/SECURITY.md @lucasteixeira
+/CODE_OF_CONDUCT.md @lucasteixeira
+
+# AI governance and standards
+/.ai/ @lucasteixeira
+
+# Core application and infrastructure
+/src/ @lucasteixeira
+/supabase/ @lucasteixeira
+/docs/ @lucasteixeira
+/Dockerfile @lucasteixeira
+/docker-compose.yml @lucasteixeira

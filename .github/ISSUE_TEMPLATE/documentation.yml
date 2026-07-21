@@ -1,0 +1,25 @@
+name: Documentation
+description: Suggest documentation additions or corrections
+title: "docs: "
+labels:
+  - documentation
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Document/File
+      description: Which document should be updated?
+      placeholder: docs/ARCHITECTURE.md
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What is wrong or missing?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Update
+      description: Provide suggested wording or structure

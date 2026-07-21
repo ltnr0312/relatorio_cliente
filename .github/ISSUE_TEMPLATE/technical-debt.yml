@@ -1,0 +1,35 @@
+name: Technical Debt
+description: Track maintainability improvements
+title: "chore(debt): "
+labels:
+  - technical-debt
+body:
+  - type: textarea
+    id: debt
+    attributes:
+      label: Debt Description
+      description: What debt exists today?
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: Risks to maintenance, reliability, security, or velocity
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Remediation
+      description: Suggested approach and expected effort
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true

@@ -1,0 +1,49 @@
+name: Docs Validation
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+
+jobs:
+  docs-links:
+    name: Validate Markdown Links
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate local markdown links
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const path = require('path');
+          const { execSync } = require('child_process');
+          const out = execSync("find . -type f -name '*.md' -not -path './node_modules/*' -not -path './dist/*'").toString().trim();
+          const files = out ? out.split('\n') : [];
+          const bad = [];
+          for (const f of files) {
+            const txt = fs.readFileSync(f, 'utf8');
+            const re = /\[[^\]]*\]\(([^)]+)\)/g;
+            let m;
+            while ((m = re.exec(txt)) !== null) {
+              let target = m[1].trim();
+              if (!target) continue;
+              if (target.startsWith('http://') || target.startsWith('https://') || target.startsWith('mailto:') || target.startsWith('#')) continue;
+              target = target.split('#')[0];
+              if (!target) continue;
+              const resolved = path.normalize(path.resolve(path.dirname(f), target));
+              if (!fs.existsSync(resolved)) {
+                bad.push(`${f} -> ${m[1]}`);
+              }
+            }
+          }
+          if (bad.length) {
+            console.error('Broken markdown links found:');
+            console.error(bad.join('\n'));
+            process.exit(1);
+          }
+          console.log('All local markdown links are valid.');
+          NODE
